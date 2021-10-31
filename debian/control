@@ -26,7 +26,7 @@ Vcs-Browser: https://salsa.debian.org/freedesktop-team/accountsservice
 
 Package: accountsservice
 Architecture: any
-Depends: dbus (>= 1.9.18),
+Depends: default-dbus-system-bus | dbus-system-bus,
          libaccountsservice0 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends}
