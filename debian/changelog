@@ -1,6 +1,9 @@
 accountsservice (22.08.8-1) UNRELEASED; urgency=medium
 
   * New upstream release
+  * Upstream commits to prevent FTBFS:
+    - d/p/tests-fix-the-signature-for-the-SetLocked-call.patch
+    - d/p/tests-fix-invocation-of-AddUser.patch
 
  -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Thu, 26 May 2022 17:05:23 +0200
 
