@@ -1,5 +1,6 @@
-accountsservice (22.08.8-1) UNRELEASED; urgency=medium
+accountsservice (22.08.8-1) unstable; urgency=medium
 
+  * Team upload
   * New upstream release
   * Upstream commits to prevent FTBFS:
     - d/p/tests-fix-the-signature-for-the-SetLocked-call.patch
@@ -9,7 +10,7 @@ accountsservice (22.08.8-1) UNRELEASED; urgency=medium
     - Add new expiration policy related symbols
   * Bump Standards-Version to 4.6.1
 
- -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Thu, 26 May 2022 17:05:23 +0200
+ -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Fri, 27 May 2022 00:07:53 +0200
 
 accountsservice (22.07.5-2) unstable; urgency=medium
 
