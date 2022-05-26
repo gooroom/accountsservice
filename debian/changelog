@@ -1,3 +1,9 @@
+accountsservice (22.08.8-1) UNRELEASED; urgency=medium
+
+  * New upstream release
+
+ -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Thu, 26 May 2022 17:05:23 +0200
+
 accountsservice (22.07.5-2) unstable; urgency=medium
 
   * d/p/0002-create-and-manage-groups-like-on-a-debian-system.patch:
