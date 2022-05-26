@@ -80,6 +80,9 @@ libaccountsservice.so.0 libaccountsservice0 #MINVER#
  accounts_user_call_set_locked_finish@Base 0.6.18
  accounts_user_call_set_locked_sync@Base 0.6.18
  accounts_user_call_set_password@Base 0.6.18
+ accounts_user_call_set_password_expiration_policy@Base 22.08.8
+ accounts_user_call_set_password_expiration_policy_finish@Base 22.08.8
+ accounts_user_call_set_password_expiration_policy_sync@Base 22.08.8
  accounts_user_call_set_password_finish@Base 0.6.18
  accounts_user_call_set_password_hint@Base 0.6.43
  accounts_user_call_set_password_hint_finish@Base 0.6.43
@@ -100,6 +103,9 @@ libaccountsservice.so.0 libaccountsservice0 #MINVER#
  accounts_user_call_set_shell@Base 0.6.18
  accounts_user_call_set_shell_finish@Base 0.6.18
  accounts_user_call_set_shell_sync@Base 0.6.18
+ accounts_user_call_set_user_expiration_policy@Base 22.08.8
+ accounts_user_call_set_user_expiration_policy_finish@Base 22.08.8
+ accounts_user_call_set_user_expiration_policy_sync@Base 22.08.8
  accounts_user_call_set_user_name@Base 0.6.18
  accounts_user_call_set_user_name_finish@Base 0.6.18
  accounts_user_call_set_user_name_sync@Base 0.6.18
@@ -116,12 +122,14 @@ libaccountsservice.so.0 libaccountsservice0 #MINVER#
  accounts_user_complete_set_location@Base 0.6.18
  accounts_user_complete_set_locked@Base 0.6.18
  accounts_user_complete_set_password@Base 0.6.18
+ accounts_user_complete_set_password_expiration_policy@Base 22.08.8
  accounts_user_complete_set_password_hint@Base 0.6.43
  accounts_user_complete_set_password_mode@Base 0.6.18
  accounts_user_complete_set_real_name@Base 0.6.18
  accounts_user_complete_set_session@Base 0.6.55
  accounts_user_complete_set_session_type@Base 0.6.55
  accounts_user_complete_set_shell@Base 0.6.18
+ accounts_user_complete_set_user_expiration_policy@Base 22.08.8
  accounts_user_complete_set_user_name@Base 0.6.18
  accounts_user_complete_set_xsession@Base 0.6.18
  accounts_user_dup_email@Base 0.6.18
@@ -263,10 +271,12 @@ libaccountsservice.so.0 libaccountsservice0 #MINVER#
  act_user_set_location@Base 0.6.8
  act_user_set_locked@Base 0.6.8
  act_user_set_password@Base 0.6.8
+ act_user_set_password_expiration_policy@Base 22.08.8
  act_user_set_password_hint@Base 0.6.43
  act_user_set_password_mode@Base 0.6.8
  act_user_set_real_name@Base 0.6.8
  act_user_set_session@Base 0.6.55
  act_user_set_session_type@Base 0.6.55
+ act_user_set_user_expiration_policy@Base 22.08.8
  act_user_set_user_name@Base 0.6.8
  act_user_set_x_session@Base 0.6.8

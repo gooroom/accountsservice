@@ -5,6 +5,8 @@ accountsservice (22.08.8-1) UNRELEASED; urgency=medium
     - d/p/tests-fix-the-signature-for-the-SetLocked-call.patch
     - d/p/tests-fix-invocation-of-AddUser.patch
   * Drop d/p/0009-language-tools.patch
+  * debian/libaccountsservice0.symbols:
+    - Add new expiration policy related symbols
 
  -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Thu, 26 May 2022 17:05:23 +0200
 
