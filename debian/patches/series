@@ -3,5 +3,3 @@ tests-fix-invocation-of-AddUser.patch
 0002-create-and-manage-groups-like-on-a-debian-system.patch
 0005-gdm_config_file_path.patch
 0007-add-lightdm-support.patch
-0009-language-tools.patch
-
