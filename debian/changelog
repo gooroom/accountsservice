@@ -7,6 +7,7 @@ accountsservice (22.08.8-1) UNRELEASED; urgency=medium
   * Drop d/p/0009-language-tools.patch
   * debian/libaccountsservice0.symbols:
     - Add new expiration policy related symbols
+  * Bump Standards-Version to 4.6.1
 
  -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Thu, 26 May 2022 17:05:23 +0200
 
