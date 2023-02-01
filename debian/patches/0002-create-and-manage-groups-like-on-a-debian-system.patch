@@ -12,7 +12,7 @@ Forwarded: not-needed
  1 file changed, 45 insertions(+), 32 deletions(-)
 
 diff --git a/src/daemon.c b/src/daemon.c
-index c8b6320..b71fde8 100644
+index c8b6320..afad02e 100644
 --- a/src/daemon.c
 +++ b/src/daemon.c
 @@ -1082,6 +1082,22 @@ create_data_free (gpointer data)
@@ -77,7 +77,7 @@ index c8b6320..b71fde8 100644
 +        if (cd->account_type == ACCOUNT_TYPE_ADMINISTRATOR || cd->account_type == ACCOUNT_TYPE_STANDARD) {
 +                argv[0] = "/usr/sbin/adduser";
 +                argv[1] = "--quiet";
-+                argv[2] = "--disabled-login";
++                argv[2] = "--disabled-password";
 +                argv[3] = "--gecos";
 +                argv[4] = cd->real_name;
                  argv[5] = cd->user_name;

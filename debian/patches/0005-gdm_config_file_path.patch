@@ -12,7 +12,7 @@ Bug: https://bugs.freedesktop.org/show_bug.cgi?id=49993
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/daemon.c b/src/daemon.c
-index b71fde8..f63df31 100644
+index afad02e..96e742c 100644
 --- a/src/daemon.c
 +++ b/src/daemon.c
 @@ -581,7 +581,7 @@ reload_autologin_timeout (Daemon *daemon)

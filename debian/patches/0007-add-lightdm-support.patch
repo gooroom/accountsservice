@@ -7,7 +7,7 @@ Subject: Support setting/reading LightDM autologin setings
  1 file changed, 110 insertions(+), 8 deletions(-)
 
 diff --git a/src/daemon.c b/src/daemon.c
-index f63df31..fe32f49 100644
+index 96e742c..c59d0b1 100644
 --- a/src/daemon.c
 +++ b/src/daemon.c
 @@ -1521,11 +1521,11 @@ daemon_local_check_auth (Daemon                *daemon,
