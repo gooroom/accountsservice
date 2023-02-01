@@ -1,3 +1,26 @@
+accountsservice (22.08.8-2) UNRELEASED; urgency=medium
+
+  [ Luca Boccassi ]
+  * accountsservice: depend on default-dbus-system-bus | dbus-system-bus,
+    instead of requiring a specific implementation
+
+  [ Simon McVittie ]
+  * d/control: Build-depend on polkitd instead of transitional policykit-1
+    (Closes: #1025542)
+  * d/patches: Re-export patch series (no functional changes)
+  * d/p/0002-create-and-manage-groups-like-on-a-debian-system.patch:
+    Call adduser with --disabled-password instead of --disabled-login.
+    These options did essentially the same thing in Debian 11, and probably
+    older versions.
+    Since adduser 3.130, --disabled-login has the additional effect of
+    setting the user's shell to /usr/sbin/nologin, which is not the expected
+    default when adding a user via an interface intended for managing
+    human users' interactive login accounts. Switching to --disabled-password
+    preserves previous functionality here.
+    (Closes: #1030253) (Mitigates: #1030262)
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 01 Feb 2023 23:21:23 +0000
+
 accountsservice (22.08.8-1) unstable; urgency=medium
 
   * Team upload
