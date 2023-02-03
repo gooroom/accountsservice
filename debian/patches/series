@@ -4,3 +4,4 @@ tests-fix-invocation-of-AddUser.patch
 0005-gdm_config_file_path.patch
 0007-add-lightdm-support.patch
 daemon-Enumerate-all-users-in-etc-passwd-to-decide-which-.patch
+user-Replace-usermod-p-with-chpasswd-e.patch
