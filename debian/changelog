@@ -17,9 +17,12 @@ accountsservice (22.08.8-2) UNRELEASED; urgency=medium
     default when adding a user via an interface intended for managing
     human users' interactive login accounts. Switching to --disabled-password
     preserves previous functionality here.
-    (Closes: #1030253) (Mitigates: #1030262)
+    (Closes: #1030253)
+  * d/p/daemon-Enumerate-all-users-in-etc-passwd-to-decide-which-.patch:
+    Add proposed fix for local users sometimes being treated as remote
+    (Closes: #1030262)
 
- -- Simon McVittie <smcv@debian.org>  Wed, 01 Feb 2023 23:21:23 +0000
+ -- Simon McVittie <smcv@debian.org>  Fri, 03 Feb 2023 11:34:34 +0000
 
 accountsservice (22.08.8-1) unstable; urgency=medium
 
