@@ -11,13 +11,13 @@ Signed-off-by: Simon McVittie <smcv@debian.org>
 Forwarded: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/118
 [backported: continue to try to set loginuid for parity with existing code]
 ---
- src/user.c | 48 ++++++++++++++++++++++++++++++++++++++----------
+ src/user.c | 45 +++++++++++++++++++++++++++++----------------
  src/util.c |  6 +++---
  src/util.h |  5 +++++
- 3 files changed, 46 insertions(+), 13 deletions(-)
+ 3 files changed, 37 insertions(+), 19 deletions(-)
 
 diff --git a/src/user.c b/src/user.c
-index 199e54d..65bf583 100644
+index 199e54d..3e312c4 100644
 --- a/src/user.c
 +++ b/src/user.c
 @@ -2354,6 +2354,13 @@ user_set_password_mode (AccountsUser          *auser,
@@ -25,36 +25,28 @@ index 199e54d..65bf583 100644
  }
  
 +static void
-+clear_and_free (void *str)
++free_passwords (gchar **strings)
 +{
-+        memset (str, 0, strlen (str));
-+        free (str);
++        memset (strings[0], 0, strlen (strings[0]));
++        g_strfreev (strings);
 +}
 +
  static void
  user_change_password_authorized_cb (Daemon                *daemon,
                                      User                  *user,
-@@ -2362,28 +2369,49 @@ user_change_password_authorized_cb (Daemon                *daemon,
- 
+@@ -2363,7 +2370,10 @@ user_change_password_authorized_cb (Daemon                *daemon,
  {
          gchar **strings = data;
-+        g_autoptr(GBytes) input = NULL;
          g_autoptr(GError) error = NULL;
 -        const gchar *argv[6];
--
 +        g_autoptr(GSubprocess) process = NULL;
 +        g_autoptr(GSubprocessLauncher) launcher = NULL;
-+        char *temp = NULL;
 +        const char *argv[] = { "/usr/sbin/chpasswd", "-e", NULL };
-+        const char *username;
 +        char loginuid[20];
-+
-+        username = accounts_user_get_user_name (ACCOUNTS_USER (user));
+ 
          sys_log (context,
                   "set password and hint of user '%s' (%d)",
--                 accounts_user_get_user_name (ACCOUNTS_USER (user)),
-+                 username,
-                  accounts_user_get_uid (ACCOUNTS_USER (user)));
+@@ -2372,14 +2382,22 @@ user_change_password_authorized_cb (Daemon                *daemon,
  
          g_object_freeze_notify (G_OBJECT (user));
  
@@ -71,29 +63,44 @@ index 199e54d..65bf583 100644
  
 -        if (!spawn_with_login_uid (context, argv, &error)) {
 +        if (process == NULL) {
-                 throw_error (context, ERROR_FAILED, "running '%s' failed: %s", argv[0], error->message);
-                 return;
-         }
- 
-+        temp = g_strdup_printf ("%s:%s\n", username, strings[0]);
-+        input = g_bytes_new_with_free_func (temp, strlen (temp), clear_and_free, temp);
-+        temp = NULL;
++                throw_error (context, ERROR_FAILED, "running '%s' failed: %s", argv[0], error->message);
++                return;
++        }
 +
-+        if (!g_subprocess_communicate (process, input, NULL, NULL, NULL, &error)) {
++        if (!g_subprocess_communicate_utf8 (process, strings[0], NULL, NULL, NULL, &error)) {
 +                throw_error (context, ERROR_FAILED, "writing input to '%s' failed: %s", argv[0], error->message);
 +                return;
 +        }
 +
 +        if (!compat_check_exit_status (g_subprocess_get_status (process), &error)) {
-+                throw_error (context, ERROR_FAILED, "running '%s' failed: %s", argv[0], error->message);
-+                return;
-+        }
-+
-+        g_clear_pointer (&input, g_bytes_unref);
-+
-         accounts_user_set_password_mode (ACCOUNTS_USER (user), PASSWORD_MODE_REGULAR);
-         accounts_user_set_locked (ACCOUNTS_USER (user), FALSE);
-         accounts_user_set_password_hint (ACCOUNTS_USER (user), strings[1]);
+                 throw_error (context, ERROR_FAILED, "running '%s' failed: %s", argv[0], error->message);
+                 return;
+         }
+@@ -2395,13 +2413,6 @@ user_change_password_authorized_cb (Daemon                *daemon,
+         accounts_user_complete_set_password (ACCOUNTS_USER (user), context);
+ }
+ 
+-static void
+-free_passwords (gchar **strings)
+-{
+-        memset (strings[0], 0, strlen (strings[0]));
+-        g_strfreev (strings);
+-}
+-
+ static gboolean
+ user_set_password (AccountsUser          *auser,
+                    GDBusMethodInvocation *context,
+@@ -2419,7 +2430,9 @@ user_set_password (AccountsUser          *auser,
+         }
+ 
+         data = g_new (gchar *, 3);
+-        data[0] = g_strdup (password);
++        data[0] = g_strdup_printf ("%s:%s\n",
++                                   accounts_user_get_user_name (ACCOUNTS_USER (user)),
++                                   password);
+         data[1] = g_strdup (hint);
+         data[2] = NULL;
+ 
 diff --git a/src/util.c b/src/util.c
 index e8a70de..94d96d2 100644
 --- a/src/util.c
