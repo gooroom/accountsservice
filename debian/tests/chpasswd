@@ -1,0 +1,8 @@
+#!/bin/sh
+
+LOG='/run/accountsservice-integration-test.log'
+
+echo "invoked chpasswd: $0 $*" >> "$LOG"
+echo "loginuid is $(cat /proc/self/loginuid)" >> "$LOG"
+
+exec /usr/sbin/chpasswd.distrib "$@"

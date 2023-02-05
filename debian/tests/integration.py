@@ -5,6 +5,8 @@ import json
 import os
 import pwd
 import random
+import shutil
+import subprocess
 import unittest
 import uuid
 import sys
@@ -19,6 +21,8 @@ gi.require_version('AccountsService', '1.0')
 from gi.repository import AccountsService as Act
 from gi.repository import GLib
 
+
+LOG = '/run/accountsservice-integration-test.log'
 
 SHELLS: set[str] = set()
 
@@ -110,6 +114,9 @@ class AccountsServiceTest(unittest.TestCase):
         print(f'\tX session: {user.get_x_session()!r}')
 
     def test_library_api(self) -> None:
+        with open(LOG, 'w') as writer:
+            os.chmod(writer.fileno(), 0o600)
+
         epoch = datetime.fromtimestamp(0, timezone.utc)
         days_since_epoch = (datetime.now(timezone.utc) - epoch).days
 
@@ -328,6 +335,12 @@ class AccountsServiceTest(unittest.TestCase):
         )
         self.assertFalse(Path(pwent.pw_dir).exists())
 
+        with self.subTest('CVE-2012-6655'):
+            with open(LOG, 'r') as reader:
+                for line in reader:
+                    print(f'from log: {line!r}')
+                    self.assertNotIn('CVE-2012-6655', line)
+
 
 # Use randomly-generated usernames to avoid collisions. adduser limits
 # usernames to 32 characters, so use a 2-character prefix plus 30 out
@@ -401,5 +414,18 @@ if __name__ == '__main__':
             )
 
             break
+
+    subprocess.run(
+        ['dpkg-divert', '--rename', '--add', '/usr/sbin/usermod'],
+        check=True,
+    )
+    subprocess.run(
+        ['dpkg-divert', '--rename', '--add', '/usr/sbin/chpasswd'],
+        check=True,
+    )
+    shutil.copyfile('debian/tests/chpasswd', '/usr/sbin/chpasswd')
+    os.chmod('/usr/sbin/chpasswd', 0o755)
+    shutil.copyfile('debian/tests/usermod', '/usr/sbin/usermod')
+    os.chmod('/usr/sbin/usermod', 0o755)
 
     unittest.main(verbosity=2)
