@@ -1,5 +1,6 @@
-accountsservice (22.08.8-4) UNRELEASED; urgency=medium
+accountsservice (22.08.8-4) unstable; urgency=medium
 
+  * Team upload
   * d/p/daemon-Clarify-use-of-generator_state-users.patch,
     d/p/daemon-Define-local-users-as-being-exactly-those-present-.patch:
     Replace previous solution for #1030262 with the version that was merged
@@ -12,7 +13,7 @@ accountsservice (22.08.8-4) UNRELEASED; urgency=medium
   * d/p/user-Replace-usermod-p-with-chpasswd-e.patch:
     Mark as having been applied upstream
 
- -- Simon McVittie <smcv@debian.org>  Sun, 05 Feb 2023 21:47:06 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 05 Feb 2023 21:50:37 +0000
 
 accountsservice (22.08.8-3) unstable; urgency=medium
 
