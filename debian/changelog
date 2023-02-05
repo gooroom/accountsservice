@@ -1,15 +1,18 @@
 accountsservice (22.08.8-3) UNRELEASED; urgency=medium
 
+  * d/control: accountsservice Recommends polkitd.
+    Without polkitd, its D-Bus interface will be essentially read-only.
   * d/tests/integration.py: Add an integration test.
-    Among other things, this exercises #1030253 and #1030262.
+    Among other things, this exercises #1030253 and #1030262, and detected
+    the missing Recommends on polkitd.
   * d/p/user-Replace-usermod-p-with-chpasswd-e.patch:
     Add patch to avoid (encrypted) password being briefly visible in /proc
     (Closes: #757912; CVE-2012-6655)
-  * d/tests/integration.py: Assert that CVE-2012-6655 was avoided
-  * d/control: accountsservice Recommends polkitd.
-    Without polkitd, its D-Bus interface will be essentially read-only.
+    - d/tests/integration.py: Assert that CVE-2012-6655 was avoided
+  * d/copyright: Fix a typo detected by Lintian
+  * Standards-Version: 4.6.2 (no changes required)
 
- -- Simon McVittie <smcv@debian.org>  Sun, 05 Feb 2023 14:32:17 +0000
+ -- Simon McVittie <smcv@debian.org>  Sun, 05 Feb 2023 15:30:17 +0000
 
 accountsservice (22.08.8-2) unstable; urgency=medium
 
