@@ -30,7 +30,8 @@ Depends: default-dbus-system-bus | dbus-system-bus,
          libaccountsservice0 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends}
-Recommends: default-logind | logind
+Recommends: default-logind | logind,
+            polkitd,
 Suggests: gnome-control-center
 Description: query and manipulate user account information
  The AccountService project provides a set of D-Bus
