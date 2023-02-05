@@ -9,6 +9,7 @@ Bug: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/8
 Bug-Debian: https://bugs.debian.org/757912
 Signed-off-by: Simon McVittie <smcv@debian.org>
 Forwarded: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/118
+Applied-upstream: 23.0, commit:4fde420a7b25d1a54bdb4e4ade67770a5ac79d02
 [backported: continue to try to set loginuid for parity with existing code]
 ---
  src/user.c | 45 +++++++++++++++++++++++++++++----------------
