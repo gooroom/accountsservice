@@ -1,4 +1,8 @@
 #!/bin/sh
+# chpasswd(8) wrapper for use by debian/tests/integration.py
+#
+# Copyright 2023 Simon McVittie
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 LOG='/run/accountsservice-integration-test.log'
 

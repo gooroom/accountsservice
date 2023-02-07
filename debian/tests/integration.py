@@ -1,4 +1,10 @@
 #!/usr/bin/python3
+#
+# Destructive integration test for accountsservice, to be run in an
+# expendable chroot, container or VM.
+#
+# Copyright 2023 Simon McVittie
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 import ctypes
 import json
