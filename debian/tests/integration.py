@@ -131,8 +131,10 @@ class AccountsServiceTest(unittest.TestCase):
         while not manager.props.is_loaded:
             GLib.MainContext.default().iteration(True)
 
-        # TODO: If a user has previously been cached, it is marked as being
-        # not a system user. Intentional?
+        # If a user has previously been cached, it is marked as being not a
+        # system user (see
+        # https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/108
+        # for rationale)
         manager.uncache_user(SYSTEM_USER)
 
         sysuser = manager.get_user(SYSTEM_USER)
