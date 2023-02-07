@@ -13,6 +13,7 @@ import pwd
 import random
 import shutil
 import subprocess
+import time
 import unittest
 import uuid
 from collections import namedtuple
@@ -120,6 +121,12 @@ class AccountsServiceTest(unittest.TestCase):
         print(f'\tX session: {user.get_x_session()!r}')
 
     def test_library_api(self) -> None:
+        start_time = time.monotonic()
+        TIMEOUT = 60.0          # arbitrary timeout in seconds
+
+        # Wake up loops at least once per 10 seconds
+        timeout_id = GLib.timeout_add_seconds(10, lambda *anything: True)
+
         with open(LOG, 'w') as writer:
             os.chmod(writer.fileno(), 0o600)
 
@@ -127,9 +134,15 @@ class AccountsServiceTest(unittest.TestCase):
         days_since_epoch = (datetime.now(timezone.utc) - epoch).days
 
         manager = Act.UserManager.get_default()
+        start_time = time.monotonic()
 
-        while not manager.props.is_loaded:
+        while (
+            (time.monotonic() - start_time) < TIMEOUT
+            and not manager.props.is_loaded
+        ):
             GLib.MainContext.default().iteration(True)
+
+        self.assertTrue(manager.props.is_loaded)
 
         # If a user has previously been cached, it is marked as being not a
         # system user (see
@@ -138,20 +151,30 @@ class AccountsServiceTest(unittest.TestCase):
         manager.uncache_user(SYSTEM_USER)
 
         sysuser = manager.get_user(SYSTEM_USER)
+        start_time = time.monotonic()
 
-        while not sysuser.props.is_loaded:
+        while (
+            (time.monotonic() - start_time) < TIMEOUT
+            and not sysuser.props.is_loaded
+        ):
             GLib.MainContext.default().iteration(True)
 
         self.describe_act_user('system', sysuser)
+        self.assertTrue(sysuser.props.is_loaded)
         self.assertEqual(sysuser.is_system_account(), True)
         self.assertEqual(sysuser.is_local_account(), True)
 
         remote_user = manager.cache_user(REMOTE_USER)
+        start_time = time.monotonic()
 
-        while not remote_user.props.is_loaded:
+        while (
+            (time.monotonic() - start_time) < TIMEOUT
+            and not remote_user.props.is_loaded
+        ):
             GLib.MainContext.default().iteration(True)
 
         self.describe_act_user('remote', remote_user)
+        self.assertTrue(remote_user.props.is_loaded)
         self.assertEqual(remote_user.is_system_account(), False)
         self.assertEqual(remote_user.is_local_account(), False)
 
@@ -160,8 +183,12 @@ class AccountsServiceTest(unittest.TestCase):
             'Aaron A. Aaronson',
             Act.UserAccountType.STANDARD,
         )
+        start_time = time.monotonic()
 
-        while not user.props.is_loaded:
+        while (
+            (time.monotonic() - start_time) < TIMEOUT
+            and not user.props.is_loaded
+        ):
             GLib.MainContext.default().iteration(True)
 
         self.describe_act_user('new', user)
@@ -169,6 +196,8 @@ class AccountsServiceTest(unittest.TestCase):
         self.describe_pwent('new', pwent)
         shadow = self.get_shadow(LOCAL_USER)
         self.describe_shadow('new', shadow)
+
+        self.assertTrue(user.props.is_loaded)
 
         # https://bugs.debian.org/1030253
         self.assertIn(pwent.pw_shell, SHELLS)
@@ -222,12 +251,19 @@ class AccountsServiceTest(unittest.TestCase):
             user.set_real_name('Aaron Aaronson')
 
             user2 = manager.get_user_by_id(pwent.pw_uid)
+            start_time = time.monotonic()
 
-            while not user2.props.is_loaded:
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and not user2.props.is_loaded
+            ):
                 GLib.MainContext.default().iteration(True)
 
             # It doesn't update synchronously...
-            while user2.props.real_name != 'Aaron Aaronson':
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and user2.props.real_name != 'Aaron Aaronson'
+            ):
                 GLib.MainContext.default().iteration(True)
 
             self.describe_act_user('modified', user2)
@@ -236,6 +272,8 @@ class AccountsServiceTest(unittest.TestCase):
             shadow = self.get_shadow(LOCAL_USER)
             self.describe_shadow('modified', shadow)
 
+            self.assertTrue(user2.props.is_loaded)
+            self.assertEqual(user2.props.real_name, 'Aaron Aaronson')
             self.assertEqual(user2.get_email(), 'aaron@example.com')
             self.assertEqual(user2.get_language(), 'en_GB.utf8')
             self.assertEqual(user2.get_location(), 'Sandford')
@@ -246,8 +284,12 @@ class AccountsServiceTest(unittest.TestCase):
 
         with self.subTest('passwordless'):
             user.set_password_mode(Act.UserPasswordMode.NONE)
+            start_time = time.monotonic()
 
-            while user2.get_password_mode() != Act.UserPasswordMode.NONE:
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and user2.get_password_mode() != Act.UserPasswordMode.NONE
+            ):
                 GLib.MainContext.default().iteration(True)
 
             self.describe_act_user('after set passwordless', user)
@@ -256,14 +298,22 @@ class AccountsServiceTest(unittest.TestCase):
             shadow = self.get_shadow(LOCAL_USER)
             self.describe_shadow('after set passwordless', shadow)
 
+            self.assertEqual(
+                user2.get_password_mode(),
+                Act.UserPasswordMode.NONE,
+            )
             self.assertEqual(shadow.sp_pwd, '')
             self.assertEqual(shadow.sp_lstchg, days_since_epoch)
 
         with self.subTest('set password'):
             password = uuid.uuid4().hex.replace('-', '')
             user.set_password(password, 'you know the one')
+            start_time = time.monotonic()
 
-            while user2.props.password_hint != 'you know the one':
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and user2.props.password_hint != 'you know the one'
+            ):
                 GLib.MainContext.default().iteration(True)
 
             self.describe_act_user('after setting password', user)
@@ -271,21 +321,31 @@ class AccountsServiceTest(unittest.TestCase):
             self.describe_pwent('after setting password', pwent)
             shadow = self.get_shadow(LOCAL_USER)
             self.describe_shadow('after setting password', shadow)
+            self.assertEqual(user2.get_password_hint(), 'you know the one')
             self.assertEqual(crypt(password, shadow.sp_pwd), shadow.sp_pwd)
             self.assertEqual(user2.get_locked(), False)
 
             user.set_password_hint('whatever')
+            start_time = time.monotonic()
 
-            while user2.props.password_hint != 'whatever':
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and user2.props.password_hint != 'whatever'
+            ):
                 GLib.MainContext.default().iteration(True)
 
             shadow2 = self.get_shadow(LOCAL_USER)
             self.assertEqual(shadow2, shadow)
+            self.assertEqual(user2.get_password_hint(), 'whatever')
 
         with self.subTest('lock'):
             user.set_locked(True)
+            start_time = time.monotonic()
 
-            while not user2.get_locked():
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and not user2.get_locked()
+            ):
                 GLib.MainContext.default().iteration(True)
 
             self.describe_act_user('after locking', user)
@@ -299,8 +359,12 @@ class AccountsServiceTest(unittest.TestCase):
 
         with self.subTest('unlock'):
             user.set_locked(False)
+            start_time = time.monotonic()
 
-            while user2.get_locked():
+            while (
+                (time.monotonic() - start_time) < TIMEOUT
+                and user2.get_locked()
+            ):
                 GLib.MainContext.default().iteration(True)
 
             self.describe_act_user('after unlocking', user)
@@ -314,9 +378,14 @@ class AccountsServiceTest(unittest.TestCase):
 
         with self.subTest('set at login'):
             user.set_password_mode(Act.UserPasswordMode.SET_AT_LOGIN)
+            start_time = time.monotonic()
 
             while (
-                user2.get_password_mode() != Act.UserPasswordMode.SET_AT_LOGIN
+                (time.monotonic() - start_time) < TIMEOUT
+                and (
+                    user2.get_password_mode()
+                    != Act.UserPasswordMode.SET_AT_LOGIN
+                )
             ):
                 GLib.MainContext.default().iteration(True)
 
@@ -326,6 +395,10 @@ class AccountsServiceTest(unittest.TestCase):
             shadow = self.get_shadow(LOCAL_USER)
             self.describe_shadow('after set-at-login', shadow)
 
+            self.assertEqual(
+                user2.get_password_mode(),
+                Act.UserPasswordMode.SET_AT_LOGIN,
+            )
             self.assertEqual(shadow.sp_pwd, '')
             # "The value 0 has a special meaning, which is that the user
             # should change her password the next time she will log in the
@@ -348,6 +421,8 @@ class AccountsServiceTest(unittest.TestCase):
                 for line in reader:
                     print(f'from log: {line!r}')
                     self.assertNotIn('CVE-2012-6655', line)
+
+        GLib.source_remove(timeout_id)
 
 
 # Use randomly-generated usernames to avoid collisions. adduser limits
