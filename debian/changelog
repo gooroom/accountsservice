@@ -1,3 +1,20 @@
+accountsservice (22.08.8-5) unstable; urgency=medium
+
+  * Team upload
+  * d/p/user-Use-correct-format-strings-to-print-accounts_user_ge.patch,
+    d/p/Annotate-varargs-functions-with-G_GNUC_PRINTF.patch:
+    Add proposed patches to fix autopkgtest failure on armel and armhf.
+    A format string error led to a segfault on these architectures.
+  * d/tests/integration.py: Set up libnss-systemd correctly.
+    This doesn't actually matter for what we do in this test, but the
+    format string was wrong, which would have resulted in getpwuid failing.
+  * d/tests/integration.py: Add copyright/licensing headers
+  * d/tests/integration.py: Resolve a TODO comment
+  * d/tests/integration.py: Don't wait forever for state to change
+  * d/tests/integration.py: Lint fixes
+
+ -- Simon McVittie <smcv@debian.org>  Tue, 07 Feb 2023 13:46:10 +0000
+
 accountsservice (22.08.8-4) unstable; urgency=medium
 
   * Team upload
