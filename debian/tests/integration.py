@@ -406,10 +406,10 @@ if __name__ == '__main__':
                     writer,
                 )
 
-            Path('/run/userdb/{REMOTE_UID}.user').symlink_to(
+            Path(f'/run/userdb/{REMOTE_UID}.user').symlink_to(
                 f'{REMOTE_USER}.user'
             )
-            Path('/run/userdb/{REMOTE_UID}.user-privileged').symlink_to(
+            Path(f'/run/userdb/{REMOTE_UID}.user-privileged').symlink_to(
                 f'{REMOTE_USER}.user-privileged'
             )
 
