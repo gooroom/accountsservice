@@ -15,7 +15,6 @@ import shutil
 import subprocess
 import unittest
 import uuid
-import sys
 from collections import namedtuple
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,8 +23,8 @@ from typing import Any
 import gi
 gi.require_version('AccountsService', '1.0')
 
-from gi.repository import AccountsService as Act
-from gi.repository import GLib
+from gi.repository import AccountsService as Act        # noqa
+from gi.repository import GLib                          # noqa
 
 
 LOG = '/run/accountsservice-integration-test.log'
@@ -50,6 +49,7 @@ libcrypt = ctypes.cdll.LoadLibrary('libcrypt.so.1')
 c_crypt = libcrypt.crypt
 c_crypt.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
 c_crypt.restype = ctypes.c_char_p
+
 
 def crypt(word: str, salt: str) -> str:
     return c_crypt(word.encode('utf-8'), salt.encode('utf-8')).decode('utf-8')
@@ -356,9 +356,12 @@ class AccountsServiceTest(unittest.TestCase):
 LOCAL_USER = 'l-' + uuid.uuid4().hex.replace('-', '')[:30]
 REMOTE_USER = 'r-' + uuid.uuid4().hex.replace('-', '')[:30]
 SYSTEM_USER = '_apt'
+REMOTE_UID = -1
 
 
-if __name__ == '__main__':
+def main() -> None:
+    global REMOTE_UID
+
     try:
         pwd.getpwnam(LOCAL_USER)
     except KeyError:
@@ -437,3 +440,7 @@ if __name__ == '__main__':
     os.chmod('/usr/sbin/usermod', 0o755)
 
     unittest.main(verbosity=2)
+
+
+if __name__ == '__main__':
+    main()
