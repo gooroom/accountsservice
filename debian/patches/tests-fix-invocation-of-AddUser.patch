@@ -7,7 +7,7 @@ required arguments, we can't rely on python defaults. This worked
 before dbusmock commit f8709a9 because these methods were never really
 looked at.
 
-Origin: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c588aea0
+Origin: upstream, 23.0, commit:https://gitlab.freedesktop.org/accountsservice/accountsservice/-/commit/c588aea0
 ---
  tests/dbusmock/accounts_service.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

@@ -10,7 +10,7 @@ users as non-local (until cached) but don't crash.
 Bug-Debian: https://bugs.debian.org/1031309
 Signed-off-by: Simon McVittie <smcv@debian.org>
 Forwarded: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/121
-Applied-upstream: 22.08.9, commit:322165ea2e1c1c4715d532910ccb31b3d1e0a04e
+Applied-upstream: 23.0, commit:322165ea2e1c1c4715d532910ccb31b3d1e0a04e
 ---
  src/daemon.c | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)

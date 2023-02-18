@@ -15,6 +15,7 @@ ARMv5 softfloat and ARMv7 hardfloat), and not on (for example) i386.
 Bug: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/109
 Signed-off-by: Simon McVittie <smcv@debian.org>
 Forwarded: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/merge_requests/120
+Applied-upstream: 23.0, commit:a1a330b8720e4bc1c2154f120196372627dc7b2a
 ---
  src/user.c | 24 ++++++++++++------------
  1 file changed, 12 insertions(+), 12 deletions(-)
