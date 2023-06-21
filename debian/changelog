@@ -1,3 +1,16 @@
+accountsservice (23.13.9-1) UNRELEASED; urgency=medium
+
+  * New upstream version
+  * Remove cherrpick patches which are included in the new tarball
+  * debian/patches/0002-create-and-manage-groups-like-on-a-debian-system.patch:
+    - updated to not use a deprecated function anymore
+  * debian/patches/0005-gdm_config_file_path.patch:
+    - removed, the gdm config file is specified in debian/rules now
+  * debian/patches/0007-add-lightdm-support.patch:
+    - removed, the feature has been included upstream
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Wed, 21 Jun 2023 12:34:06 +0200
+
 accountsservice (22.08.8-6) unstable; urgency=medium
 
   * Team upload
