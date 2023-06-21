@@ -1,4 +1,4 @@
-accountsservice (23.13.9-1) UNRELEASED; urgency=medium
+accountsservice (23.13.9-1) unstable; urgency=medium
 
   * New upstream version
   * Remove cherrpick patches which are included in the new tarball
@@ -13,7 +13,7 @@ accountsservice (23.13.9-1) UNRELEASED; urgency=medium
   * debian/libaccountsservice0.symbols:
     - include new symbols
 
- -- Sebastien Bacher <seb128@ubuntu.com>  Wed, 21 Jun 2023 12:34:06 +0200
+ -- Sebastien Bacher <seb128@ubuntu.com>  Wed, 21 Jun 2023 13:08:37 +0200
 
 accountsservice (22.08.8-6) unstable; urgency=medium
 
