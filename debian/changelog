@@ -10,6 +10,8 @@ accountsservice (23.13.9-1) UNRELEASED; urgency=medium
     - removed, the feature has been included upstream
   * debian/patches/no-check-format.patch:
     - skip a formatting test which is written to work on a git repo checkout
+  * debian/libaccountsservice0.symbols:
+    - include new symbols
 
  -- Sebastien Bacher <seb128@ubuntu.com>  Wed, 21 Jun 2023 12:34:06 +0200
 
