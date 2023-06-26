@@ -3,6 +3,10 @@ accountsservice (23.13.9-2) UNRELEASED; urgency=medium
   * debian/patches/git_user_manager.patch:
     - Disconnect from manager signals when freeing a request and resolve
       indicator-messages crashing on logout (lp: #2015962)
+  * debian/patches/git_default_gdm.patch:
+    - default to gdm if there display-manager.service isn't a known target,
+      which is the case for our gdm called gdm3, fixes the service
+      crashing when trying to toggle autologin (lp: #2024870)
 
  -- Sebastien Bacher <seb128@ubuntu.com>  Mon, 26 Jun 2023 16:09:22 +0200
 
