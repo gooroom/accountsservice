@@ -1,3 +1,11 @@
+accountsservice (23.13.9-4) unstable; urgency=medium
+
+  * Team upload
+  * Add locales-all to Build-Depends and enable Tests.test_languages
+    - Dropped d/p/Disable-test_languages.patch
+
+ -- Gunnar Hjalmarsson <gunnarhj@debian.org>  Mon, 04 Sep 2023 23:18:38 +0200
+
 accountsservice (23.13.9-3) unstable; urgency=medium
 
   * Team upload
