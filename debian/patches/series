@@ -9,3 +9,5 @@ daemon-Define-local-users-as-being-exactly-those-present-.patch
 user-Use-correct-format-strings-to-print-accounts_user_ge.patch
 Annotate-varargs-functions-with-G_GNUC_PRINTF.patch
 daemon-Don-t-crash-if-etc-shadow-doesn-t-exist.patch
+#Gooroom
+gooroom-fixed-auto-login-status.patch
