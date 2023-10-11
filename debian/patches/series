@@ -11,3 +11,4 @@ Annotate-varargs-functions-with-G_GNUC_PRINTF.patch
 daemon-Don-t-crash-if-etc-shadow-doesn-t-exist.patch
 #Gooroom
 gooroom-fixed-auto-login-status.patch
+gooroom-updated-home-directory-encrypted-user-action-and-delete.patch
