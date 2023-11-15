@@ -1,3 +1,13 @@
+accountsservice (23.13.9-5) unstable; urgency=medium
+
+  * Team upload
+  * d/control: Add ${gir:Depends}, ${gir:Provides} to -dev package
+    (Helps: #1030223)
+  * d/control: Explicitly build-depend on GIR XML included by
+    AccountsService-1.0.gir (Helps: #1030223)
+
+ -- Simon McVittie <smcv@debian.org>  Wed, 15 Nov 2023 12:14:43 +0000
+
 accountsservice (23.13.9-4) unstable; urgency=medium
 
   * Team upload
