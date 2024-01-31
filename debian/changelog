@@ -1,3 +1,19 @@
+accountsservice (23.13.9-6) unstable; urgency=medium
+
+  * Team upload
+
+  [ Chris Hofstaedtler ]
+  * Install systemd unit into /usr (DEP17 M2) (Closes: #1057897)
+
+  [ Michael Biebl ]
+  * Rely on systemd.pc to get systemdsystemunitdir
+  * Install empty /usr/share/accountsservice/interfaces directory.
+    It's an integration point referenced in accounts-daemon.service.
+    (Closes: #1038137)
+  * Remove migration code from pre-oldstable
+
+ -- Michael Biebl <biebl@debian.org>  Wed, 31 Jan 2024 12:30:27 +0100
+
 accountsservice (23.13.9-5) unstable; urgency=medium
 
   * Team upload
