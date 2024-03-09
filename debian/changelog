@@ -1,3 +1,14 @@
+accountsservice (22.08.8-6+grm4u1) unstable; urgency=medium
+
+  [ jongkyung.woo ]
+  * [2eff2ec0] Rebuild on gooroom-4.0
+
+  [ heejun.jang ]
+  * [1414ab72] [Rebase] [Bug:1800]Fixed auto login status when using lightdm
+  * [0ef9deda] [Rebase] Added user accounts home directory encryption and delete home directory encrypted user
+
+ -- Gooroom Autobuilder <jenkins@gooroom.kr>  Sat, 09 Mar 2024 16:42:40 +0900
+
 accountsservice (22.08.8-6) unstable; urgency=medium
 
   * Team upload
