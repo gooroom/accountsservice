@@ -1,9 +1,17 @@
-# Description: skip formatting check made for the git repository
-# Forwarded: not-needed
-Index: accountsservice/tests/meson.build
-===================================================================
---- accountsservice.orig/tests/meson.build	2023-06-21 12:28:58.661758161 +0200
-+++ accountsservice/tests/meson.build	2023-06-21 13:01:11.970343408 +0200
+From: Sebastien Bacher <seb128@ubuntu.com>
+Date: Wed, 21 Jun 2023 13:03:37 +0200
+Subject: Skip a formatting test which is written to work on a git repo
+ checkout
+
+Forwarded: not-needed
+---
+ tests/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/meson.build b/tests/meson.build
+index ff9004d..e18d2cb 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
 @@ -1,4 +1,4 @@
 -test('check-format', find_program('check-format.sh'))
 +#test('check-format', find_program('check-format.sh'))

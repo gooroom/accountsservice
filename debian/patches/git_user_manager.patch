@@ -1,20 +1,23 @@
-commit b450a4420257fc9d01a6a842d14d3a4a7b32d77b
-Author: Marco Trevisan (Treviño) <mail@3v1n0.net>
-Date:   Tue Apr 18 19:45:48 2023 +0200
+From: =?utf-8?b?Ik1hcmNvIFRyZXZpc2FuIChUcmV2acOxbyki?= <mail@3v1n0.net>
+Date: Tue, 18 Apr 2023 19:45:48 +0200
+Subject: user-manager: Remove user from new users list if destroyed
 
-    user-manager: Remove user from new users list if destroyed
-    
-    If an user gets destroyed early enough, while is still being loaded we
-    should also remove it from the list of new users or we'd try to
-    deference it at finalization time.
-    
-    Closes: #114
+If an user gets destroyed early enough, while is still being loaded we
+should also remove it from the list of new users or we'd try to
+deference it at finalization time.
 
-Index: accountsservice/src/libaccountsservice/act-user-manager.c
-===================================================================
---- accountsservice.orig/src/libaccountsservice/act-user-manager.c	2023-06-26 16:19:55.312085950 +0200
-+++ accountsservice/src/libaccountsservice/act-user-manager.c	2023-06-26 16:19:55.308086001 +0200
-@@ -717,6 +717,8 @@
+Bug: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/114
+Origin: upstream, 23.13.10, commit:b450a4420257fc9d01a6a842d14d3a4a7b32d77b
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/indicator-messages/+bug/2015962
+---
+ src/libaccountsservice/act-user-manager.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/libaccountsservice/act-user-manager.c b/src/libaccountsservice/act-user-manager.c
+index 61b4da5..a4cd218 100644
+--- a/src/libaccountsservice/act-user-manager.c
++++ b/src/libaccountsservice/act-user-manager.c
+@@ -717,6 +717,8 @@ on_user_destroyed (ActUserManager *manager,
          ActUserManagerPrivate *priv = act_user_manager_get_instance_private (manager);
          GSList *node;
  
