@@ -6,11 +6,17 @@ accountsservice (23.13.9-7) UNRELEASED; urgency=medium
   * d/p/implicit-funcs.patch:
     Replace NMU'd fix for #1066277 with upstream's functionally equivalent
     change
+  * d/tests/control: Require isolation-container.
+    The integration.py and pygi.py tests are not expected to pass without
+    working system services.
+  * d/tests: Skip integration.py if we don't have CAP_SYS_ADMIN.
+    This works around systemd being unable to start polkitd in an
+    unprivileged podman container (#1078205).
   * d/patches: Improve DEP-3 metadata.
     Use the git-format-patch compatible dialect of DEP-3 for better interop
     with tools like gbp pq.
 
- -- Simon McVittie <smcv@debian.org>  Sat, 03 Aug 2024 23:37:22 +0100
+ -- Simon McVittie <smcv@debian.org>  Thu, 08 Aug 2024 09:36:25 +0100
 
 accountsservice (23.13.9-6.1) unstable; urgency=medium
 
