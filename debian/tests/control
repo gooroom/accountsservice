@@ -15,9 +15,11 @@ Depends:
  libpam-systemd | libpam-elogind,
  polkitd,
  python3,
+ python3-cap-ng,
  python3-gi,
 Restrictions:
  allow-stderr,
  breaks-testbed,
  isolation-container,
  needs-root,
+ skippable,

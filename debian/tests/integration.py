@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import capng
 import gi
 gi.require_version('AccountsService', '1.0')
 
@@ -437,6 +438,16 @@ REMOTE_UID = -1
 def main() -> None:
     global REMOTE_UID
 
+    if not capng.capng_have_capability(
+        capng.CAPNG_BOUNDING_SET,
+        capng.CAP_SYS_ADMIN,
+    ):
+        print(
+            '1..0 # SKIP CAP_SYS_ADMIN not in bounding set, cannot '
+            'start polkitd (#1078205)'
+        )
+        raise SystemExit(77)
+
     try:
         pwd.getpwnam(LOCAL_USER)
     except KeyError:
@@ -514,7 +525,18 @@ def main() -> None:
     shutil.copyfile('debian/tests/usermod', '/usr/sbin/usermod')
     os.chmod('/usr/sbin/usermod', 0o755)
 
-    unittest.main(verbosity=2)
+    if 0:
+        # If the test times out, enable this code path to debug why/whether
+        # polkitd isn't starting
+        with subprocess.Popen(
+            ['journalctl', '-f'],
+            stdout=2,   # >&2
+            stderr=2,   # >&2
+        ) as journalctl:
+            unittest.main(verbosity=2)
+            journalctl.terminate()
+    else:
+        unittest.main(verbosity=2)
 
 
 if __name__ == '__main__':
