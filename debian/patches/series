@@ -2,6 +2,6 @@ implicit-funcs.patch
 git_user_manager.patch
 git_default_gdm.patch
 tests-s-assertEquals-assertEqual.patch
-0002-create-and-manage-groups-like-on-a-debian-system.patch
-no-check-format.patch
+debian/Create-and-manage-groups-like-on-a-debian-system.patch
+debian/no-check-format.patch
 debian/generate-version.sh-Use-the-version-number-from-the-packa.patch
