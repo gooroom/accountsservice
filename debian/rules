@@ -3,6 +3,8 @@
 
 export DEB_BUILD_MAINT_OPTIONS=hardening=+all
 export DEB_LDFLAGS_MAINT_APPEND=-Wl,--as-needed
+include /usr/share/dpkg/default.mk
+export DEB_VERSION_UPSTREAM
 
 binaries := $(shell dh_listpackages)
 extra_meson_options =

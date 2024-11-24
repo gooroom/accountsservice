@@ -1,0 +1,26 @@
+From: Simon McVittie <smcv@debian.org>
+Date: Sun, 24 Nov 2024 12:09:08 +0000
+Subject: generate-version.sh: Use the version number from the packaging
+
+Forwarded: not-needed, Debian-specific
+Bug-Debian: https://bugs.debian.org/1087494
+---
+ generate-version.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/generate-version.sh b/generate-version.sh
+index 3f88bff..7c80c26 100755
+--- a/generate-version.sh
++++ b/generate-version.sh
+@@ -1,5 +1,11 @@
+ #!/bin/sh
+ 
++set -e
++if [ -n "${DEB_VERSION_UPSTREAM-}" ]; then
++    echo "$DEB_VERSION_UPSTREAM"
++    exit 0
++fi
++
+ exec 3>&2 2> /dev/null
+ SRCDIR=$(dirname "$0")
+ cd "$SRCDIR"
