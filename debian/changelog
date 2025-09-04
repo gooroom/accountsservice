@@ -1,3 +1,19 @@
+accountsservice (23.13.9-8) unstable; urgency=medium
+
+  * Team upload
+  * d/p/debian/generate-version.sh-Use-the-version-number-from-the-packa.patch:
+    Add patch to avoid taking version number from basename of build directory
+    (Closes: #1087494)
+  * d/p/debian/Create-and-manage-groups-like-on-a-debian-system.patch,
+    d/p/debian/no-check-format.patch:
+    Move non-upstreamable patches to a subdirectory
+  * d/control: Add Build-Depends on libcrypt-dev (Closes: #1106976)
+  * d/control: Replace libgirepository1.0-dev B-D with gobject-introspection
+  * d/salsa-ci.yml: Enable Salsa CI pipeline
+  * Standards-Version: 4.7.2 (no changes required)
+
+ -- Simon McVittie <smcv@debian.org>  Thu, 04 Sep 2025 09:19:57 +0100
+
 accountsservice (23.13.9-7) unstable; urgency=medium
 
   * Team upload
