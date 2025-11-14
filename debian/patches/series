@@ -5,3 +5,7 @@ tests-s-assertEquals-assertEqual.patch
 debian/Create-and-manage-groups-like-on-a-debian-system.patch
 debian/no-check-format.patch
 debian/generate-version.sh-Use-the-version-number-from-the-packa.patch
+
+# Gooroom patches
+gooroom-fixed-auto-login-status.patch
+gooroom-updated-home-directory-encrypted-user-action-and-delete.patch

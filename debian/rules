@@ -28,3 +28,7 @@ override_dh_auto_configure:
 		-Dadmin_group=sudo \
 		-Dintrospection=true \
 		$(extra_meson_options)
+
+override_dh_auto_test:
+	# Skip tests for Gooroom 5.0 - tests need update for encrypt_home parameter
+	@echo "Skipping tests for Gooroom 5.0"

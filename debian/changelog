@@ -1,3 +1,12 @@
+accountsservice (23.13.9-8+grm5u1) unstable; urgency=medium
+
+  * Rebuild for Gooroom 5.0
+  * Based on Debian 23.13.9-8 (Trixie)
+  * Applied Gooroom patches for home directory encryption
+  * Refreshed patches for Debian Trixie compatibility
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Fri, 14 Nov 2025 16:20:29 +0900
+
 accountsservice (23.13.9-8) unstable; urgency=medium
 
   * Team upload
