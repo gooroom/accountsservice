@@ -1,11 +1,13 @@
-accountsservice (23.13.9-8+grm5u1) unstable; urgency=medium
+accountsservice (23.13.9-8+grm5~alpha1) gooroom-5.0-unstable; urgency=medium
 
-  * Rebuild for Gooroom 5.0
+  * local package: Alpha release for Gooroom 5.0
   * Based on Debian 23.13.9-8 (Trixie)
   * Applied Gooroom patches for home directory encryption
   * Refreshed patches for Debian Trixie compatibility
+  * Fix Build-Depends: replace gir1.2-gio-2.0-dev, gir1.2-gobject-2.0-dev
+    with libgirepository1.0-dev (Trixie compatible)
 
- -- jongkyung.woo <jkwoo@gooroom.kr>  Fri, 14 Nov 2025 16:20:29 +0900
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Sat, 07 Feb 2026 21:45:00 +0900
 
 accountsservice (23.13.9-8) unstable; urgency=medium
 

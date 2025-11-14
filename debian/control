@@ -5,9 +5,7 @@ Maintainer: Debian freedesktop.org maintainers <pkg-freedesktop-maintainers@list
 Uploaders: Emilio Pozuelo Monfort <pochu@debian.org>
 Build-Depends: debhelper-compat (= 13),
                gobject-introspection (>= 0.9.12-4~),
-               gir1.2-gio-2.0-dev,
-               gir1.2-gobject-2.0-dev,
-               gobject-introspection (>= 1.80),
+               libgirepository1.0-dev (>= 1.34),
                intltool,
                libcrypt-dev,
                libdbus-1-dev (>= 1.9.18),

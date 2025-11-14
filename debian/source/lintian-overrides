@@ -1,0 +1,6 @@
+# Gooroom local package - not intended for Debian upload
+accountsservice source: no-nmu-in-changelog
+accountsservice source: source-nmu-has-incorrect-version-number
+accountsservice source: latest-debian-changelog-entry-without-new-date
+# Ubuntu-specific field for tracking original maintainer
+accountsservice source: unknown-field Original-Maintainer
