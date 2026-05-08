@@ -1,3 +1,9 @@
+accountsservice (23.13.9-8+grm5u1) gooroom-5.0; urgency=medium
+
+  * Release for gooroom-5.0 (Debian Trixie)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Fri, 08 May 2026 19:46:40 +0900
+
 accountsservice (23.13.9-8+grm5~alpha1) gooroom-5.0-unstable; urgency=medium
 
   * local package: Alpha release for Gooroom 5.0
